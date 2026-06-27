@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitTrack AI Pakistan</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f2f6ff;
+}
+
+header{
+background:#1565C0;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.box{
+background:#eef5ff;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+
+.box h3{
+margin:0;
+color:#1565C0;
+}
+
+.box p{
+font-size:22px;
+font-weight:bold;
+margin-top:8px;
+}
+
+input,button,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+background:#1565C0;
+color:white;
+cursor:pointer;
+border:none;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>💪 FitTrack AI Pakistan</h1>
+
+<p>Your Personal Weight Loss Tracker</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Profile</h2>
+
+<label>Weight (kg)</label>
+<input id="weight" type="number" value="104">
+
+<label>Height (cm)</label>
+<input id="height" type="number" value="183">
+
+<label>Age</label>
+<input id="age" type="number" value="30">
+
+<label>Day Type</label>
+
+<select id="dayType">
+
+<option value="gym">Gym Day</option>
+
+<option value="rest">Rest Day</option>
+
+</select>
+
+<button onclick="calculate()">
+
+Calculate
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Today's Summary</h2>
+
+<div class="grid">
+
+<div class="box">
+
+<h3>BMR</h3>
+
+<p id="bmr">0</p>
+
+</div>
+
+<div class="box">
+
+<h3>Maintenance</h3>
+
+<p id="maintenance">0</p>
+
+</div>
+
+<div class="box">
+
+<h3>Target Calories</h3>
+
+<p id="target">0</p>
+
+</div>
+
+<div class="box">
+
+<h3>BMI</h3>
+
+<p id="bmi">0</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Meal Logger</h2>
+
+<input
+id="meal"
+placeholder="Example: 2 roti + chicken palak">
+
+<button onclick="addMeal()">
+
+Add Meal
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Nutrition Today</h2>
+
+<table>
+
+<tr>
+
+<th>Calories</th>
+
+<th>Protein</th>
+
+<th>Carbs</th>
+
+<th>Fat</th>
+
+<th>Fiber</th>
+
+</tr>
+
+<tr>
+
+<td id="calories">0</td>
+
+<td id="protein">0</td>
+
+<td id="carbs">0</td>
+
+<td id="fat">0</td>
+
+<td id="fiber">0</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Meal History</h2>
+
+<ul id="history">
+
+</ul>
+
+</div>
+
+<script>
+
+let totalCalories=0;
+let totalProtein=0;
+let totalCarbs=0;
+let totalFat=0;
+let totalFiber=0;
+
+function calculate(){
+
+let weight=parseFloat(document.getElementById("weight").value);
+
+let height=parseFloat(document.getElementById("height").value);
+
+let age=parseFloat(document.getElementById("age").value);
+
+let bmr=Math.round(
+10*weight+
+6.25*height-
+5*age+
+5
+);
+
+let bmi=(weight/((height/100)*(height/100))).toFixed(1);
+
+let maintenance;
+
+let target;
+
+if(document.getElementById("dayType").value=="gym"){
+
+maintenance=Math.round(bmr*1.55);
+
+target=maintenance-1000;
+
+}else{
+
+maintenance=Math.round(bmr*1.25);
+
+target=maintenance-1000;
+
+}
+
+document.getElementById("bmr").innerHTML=bmr;
+
+document.getElementById("maintenance").innerHTML=maintenance;
+
+document.getElementById("target").innerHTML=target;
+
+document.getElementById("bmi").innerHTML=bmi;
+
+}
+
+const foods={
+
+roti:{c:120,p:4,car:24,f:2,fi:3},
+
+egg:{c:70,p:6,car:1,f:5,fi:0},
+
+milk:{c:150,p:8,car:12,f:8,fi:0},
+
+oats:{c:300,p:10,car:54,f:5,fi:8},
+
+chicken:{c:250,p:35,car:0,f:12,fi:0},
+
+salad:{c:40,p:2,car:8,f:0,fi:3}
+
+};
+
+function addMeal(){
+
+let text=document.getElementById("meal").value.toLowerCase();
+
+for(let item in foods){
+
+if(text.includes(item)){
+
+totalCalories+=foods[item].c;
+
+totalProtein+=foods[item].p;
+
+totalCarbs+=foods[item].car;
+
+totalFat+=foods[item].f;
+
+totalFiber+=foods[item].fi;
+
+}
+
+}
+
+document.getElementById("calories").innerHTML=totalCalories;
+
+document.getElementById("protein").innerHTML=totalProtein+" g";
+
+document.getElementById("carbs").innerHTML=totalCarbs+" g";
+
+document.getElementById("fat").innerHTML=totalFat+" g";
+
+document.getElementById("fiber").innerHTML=totalFiber+" g";
+
+let li=document.createElement("li");
+
+li.innerHTML=text;
+
+document.getElementById("history").appendChild(li);
+
+document.getElementById("meal").value="";
+
+}
+
+calculate();
+
+</script>
+
+</body>
+
+  </html>
